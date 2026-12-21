@@ -2,6 +2,8 @@
 
 [简体中文](README.md) · English　/　Main repository · [Indoor maps and navigation](https://github.com/Nanyou9/indoor-map/blob/main/README.en.md)
 
+**Live demo**　[Indoor audio guide](https://brtmap.com/workspace/users/jianhaoyu-ai/indoor-audio-guide/index.html)
+
 This BRT Vue 3 example demonstrates a self-guided museum or gallery tour. The map marks stops, evaluates floor, position or Bluetooth beacon events and keeps the active stop in sync with audio playback.
 
 ## How it works

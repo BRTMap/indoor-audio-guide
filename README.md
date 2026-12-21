@@ -2,6 +2,8 @@
 
 简体中文 · [English](README.en.md)　/　返回主仓库 · [室内地图与导航](https://github.com/Nanyou9/indoor-map/blob/main/README.md)
 
+**线上体验**　[文旅语音导览](https://brtmap.com/workspace/users/jianhaoyu-ai/indoor-audio-guide/index.html)
+
 这个 BRT Vue 3 示例适合研究博物馆和展馆的随行讲解。应用在地图上标记讲解点，结合楼层、位置或蓝牙信标事件选择候选讲解内容，并同步播放状态。
 
 ## 操作流程与源码入口
