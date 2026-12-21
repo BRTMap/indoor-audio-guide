@@ -2,7 +2,7 @@
 
 # 文旅语音导览与自动播放讲解 · BRT
 
-简体中文 · [English](README.en.md)　/　返回主仓库 · [室内地图与导航](https://github.com/Nanyou9/indoor-map/blob/main/README.md)　·　[智石科技官网](https://brtbeacon.cn/)
+简体中文 · [English](README.en.md)　/　返回主仓库 · [室内地图与导航](https://github.com/Nanyou9/indoor-map)　·　[智石科技官网](https://brtbeacon.cn/)
 
 **走到展品旁，手机自动播放讲解。** 这个 Vue 3 文旅导览示例适用于博物馆、展览馆和景区展厅。游客开启随行讲解后，应用结合室内定位、所在楼层和讲解点距离选择音频，也支持蓝牙信标（BLE Beacon）触发。
 
@@ -46,8 +46,8 @@ npm run dev
 
 | 选择示例 | 适合解决的问题 |
 | --- | --- |
-| [会展地图与展位查找](https://github.com/Nanyou9/exhibition-indoor-map/blob/main/README.md) | 对比手机端展位搜索与导引屏展厅目录 |
-| [医院科室导航](https://github.com/Nanyou9/hospital-indoor-navigation/blob/main/README.md) | 从科室目录筛选楼层并定位到诊区 |
+| [会展地图与展位查找](https://github.com/Nanyou9/exhibition-indoor-map) | 对比手机端展位搜索与导引屏展厅目录 |
+| [医院科室导航](https://github.com/Nanyou9/hospital-indoor-navigation) | 从科室目录筛选楼层并定位到诊区 |
 
 ## 合作品牌
 
