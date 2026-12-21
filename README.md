@@ -31,6 +31,17 @@
 | [src/views/map/components/FollowGuide.vue](src/views/map/components/FollowGuide.vue) | 查看地图上的随行讲解控件。 |
 | [src/modules/guide-audio.js](src/modules/guide-audio.js) | 查看音频地址解析、播放器连接和播放状态更新。 |
 
+## 所需支持
+
+接入自己的场馆时，登录[智石开放平台](https://open.brtmap.com)，在「建筑与地图 → 建筑管理」获取目标建筑的 `buildingID` 和对应的有效 `token`。
+
+| 开发文档 | 接入说明 |
+| --- | --- |
+| [BRTMap · 室内地图](https://help.brtmap.com/docs/js/brtmap/BRTMAP.html) | 加载地图 SDK 的脚本和样式，准备有明确宽高的地图容器，再用 `brtmap.Map` 初始化地图。 |
+| [BRTLoc · 室内定位](https://help.brtmap.com/docs/js/brtloc/BRTLOC.html) | 手机端使用实时定位时，创建 `brtloc.Location`，监听 `location` 获取位置、`compass` 获取朝向。微信小程序、支付宝小程序和原生 App 的 H5 接入方式见文档。 |
+
+为每个讲解点设置楼层、触发范围和可播放的音频。使用蓝牙触发时，需在现场部署匹配的信标，并让宿主应用向定位 SDK 提供信标事件。
+
 ## 本地运行
 
 使用 Node.js 22 和 npm。
@@ -48,6 +59,16 @@ npm run dev
 | --- | --- |
 | [会展地图与展位查找](https://github.com/Nanyou9/exhibition-indoor-map) | 对比手机端展位搜索与导引屏展厅目录 |
 | [医院科室导航](https://github.com/Nanyou9/hospital-indoor-navigation) | 从科室目录筛选楼层并定位到诊区 |
+
+## 商务联系方式
+
+如需室内地图制作、定位设备选型或项目接入支持，请联系智石科技。
+
+- **客服热线**　4000-999-023（周一至周五 9:00–18:00，北京时间）
+- **商务邮箱**　[jackray@brtbeacon.com](mailto:jackray@brtbeacon.com)
+- **企业微信**　扫描下方二维码，或访问[智石科技商务咨询页面](https://brtbeacon.cn/next/business)。
+
+<a href="https://brtbeacon.cn/next/business"><img src="docs/readme/wecom.png" width="168" alt="智石科技企业微信客服"></a>
 
 ## 合作品牌
 

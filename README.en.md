@@ -31,6 +31,17 @@ The [guide controls](src/views/map/components/FollowGuide.vue) apply a 30-second
 | [src/views/map/components/FollowGuide.vue](src/views/map/components/FollowGuide.vue) | Inspect the on-map tour controls. |
 | [src/modules/guide-audio.js](src/modules/guide-audio.js) | Inspect URL resolution, player setup and playback state. |
 
+## Integration requirements
+
+To use your own venue, sign in to the [BRT Open Platform](https://open.brtmap.com). Under **建筑与地图 → 建筑管理** (Building Management), find the venue’s `buildingID` and its matching `token`.
+
+| Developer guide | Integration |
+| --- | --- |
+| [BRTMap · Indoor maps](https://help.brtmap.com/docs/js/brtmap/BRTMAP.html) | Load the map SDK script and stylesheet, give the map container a width and height, then initialize `brtmap.Map`. |
+| [BRTLoc · Indoor positioning](https://help.brtmap.com/docs/js/brtloc/BRTLOC.html) | For live mobile positioning, create `brtloc.Location` and listen for `location` and `compass` events to update position and heading. The guide covers H5 integration with WeChat Mini Programs, Alipay Mini Programs and native apps. |
+
+Assign a floor, trigger radius and playable recording to each stop. For Bluetooth triggers, deploy matching beacons and use a host app that supplies beacon events to the positioning SDK.
+
 ## Run locally
 
 Use Node.js 22 and npm.
@@ -48,6 +59,16 @@ Run `npm run build` in the app directory to generate `dist/` and `npm run previe
 | --- | --- |
 | [Exhibition wayfinding](https://github.com/Nanyou9/exhibition-indoor-map) | Compare mobile booth search with the kiosk hall directory |
 | [Hospital wayfinding](https://github.com/Nanyou9/hospital-indoor-navigation) | Filter departments by floor and open a clinic on the map |
+
+## Business enquiries
+
+Contact BRT for indoor mapping, positioning hardware or help integrating your venue.
+
+- **Service hotline**　4000-999-023 (Monday to Friday, 09:00–18:00, China Standard Time)
+- **Business email**　[jackray@brtbeacon.com](mailto:jackray@brtbeacon.com)
+- **WeCom**　Scan the code below or visit the [BRT contact page](https://brtbeacon.cn/next/business).
+
+<a href="https://brtbeacon.cn/next/business"><img src="docs/readme/wecom.png" width="168" alt="BRT customer service on WeCom"></a>
 
 ## Partners
 
