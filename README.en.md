@@ -1,12 +1,18 @@
 [![BRT indoor and outdoor wayfinding at Xi’an Olympic Sports Center](docs/readme/cover.webp)](https://brtbeacon.cn/)
 
-# BRT · Location-based audio guide
+# Museum audio guide with automatic, location-based playback · BRT
 
 [简体中文](README.md) · English　/　Main repository · [Indoor maps and navigation](https://github.com/Nanyou9/indoor-map/blob/main/README.en.md)　·　[Official website](https://brtbeacon.cn/)
 
-[智石科技 (BRT)](https://brtbeacon.cn/next/about) develops indoor mapping and positioning technology in Chongqing, China. Its maps help visitors find their way around malls, hospitals and exhibition halls. Venue operators can use the same maps to locate staff and equipment.
+**Visitors can hear a story as they approach an exhibit.** This Vue 3 audio guide for museums, galleries and visitor attractions uses indoor positioning to select a recording by floor and distance. After visitors enable the guide, proximity or a Bluetooth Low Energy (BLE) beacon can trigger automatic playback.
 
-[BRT visitor navigation](https://brtbeacon.cn/next/solution/scenic) helps visitors orient themselves and explore a venue. This example adds audio stops to the map. The guide selects a recording based on the current floor, proximity to an exhibit or a Bluetooth beacon event.
+[智石科技 (BRT)](https://brtbeacon.cn/next/about) develops indoor mapping, positioning and navigation tools. Explore [BRT visitor navigation](https://brtbeacon.cn/next/solution/scenic).
+
+## How does the audio guide avoid playing the wrong exhibit?
+
+The [proximity logic](src/brtmap/map/follow-guide.js) filters stops by floor before comparing distances. When another stop becomes the closest while audio is playing, it must stay closest for five seconds before the guide switches tracks.
+
+The [guide controls](src/views/map/components/FollowGuide.vue) apply a 30-second cooldown to the same stop. Beacon events require on-site beacons and a compatible device environment.
 
 ## Live demo
 

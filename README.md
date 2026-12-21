@@ -1,12 +1,18 @@
 [![智石科技 · 西安奥体中心室内外导航](docs/readme/cover.webp)](https://brtbeacon.cn/)
 
-# BRT · 室内语音导览与随行讲解
+# 文旅语音导览与自动播放讲解 · BRT
 
 简体中文 · [English](README.en.md)　/　返回主仓库 · [室内地图与导航](https://github.com/Nanyou9/indoor-map/blob/main/README.md)　·　[智石科技官网](https://brtbeacon.cn/)
 
-[重庆智石网络科技有限公司](https://brtbeacon.cn/next/about)专注于数字空间技术，将室内地图与物联网定位结合起来。商场、医院和展馆可以在同一张地图上为访客提供找店、导诊和路线指引，也可以用它管理场内人员和资产。
+**走到展品旁，手机自动播放讲解。** 这个 Vue 3 文旅导览示例适用于博物馆、展览馆和景区展厅。游客开启随行讲解后，应用结合室内定位、所在楼层和讲解点距离选择音频，也支持蓝牙信标（BLE Beacon）触发。
 
-[智石智慧景区方案](https://brtbeacon.cn/next/solution/scenic)通过地图为游客提供定位与游览指引。这个示例把讲解点标在地图上，结合所在楼层、与展品的距离或蓝牙信标事件选择讲解内容，让游客边走边听。
+[重庆智石网络科技有限公司](https://brtbeacon.cn/next/about)提供室内地图、定位与导航服务。相关产品见[智石智慧景区方案](https://brtbeacon.cn/next/solution/scenic)。
+
+## 文旅自动播放讲解如何避免串层和重复播放？
+
+[讲解点匹配逻辑](src/brtmap/map/follow-guide.js)先筛选当前楼层的讲解点，再比较距离。进入触发范围后，播放器可自动开始讲解。播放中经过相邻展品时，新讲解点需连续 5 秒保持最近才会切换。
+
+[随行讲解控件](src/views/map/components/FollowGuide.vue)为同一讲解点设置了 30 秒冷却时间。蓝牙触发需要现场信标和能接收信标事件的设备环境。
 
 ## 线上体验
 
