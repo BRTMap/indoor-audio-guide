@@ -1,0 +1,5 @@
+export * from './modules/comm'
+export * from './modules/map'
+export * from './modules/share'
+export * from './modules/locate-navigate'
+export * from './modules/guide'
