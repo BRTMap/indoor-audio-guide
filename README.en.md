@@ -2,7 +2,7 @@
 
 # Museum audio guide with automatic, location-based playback · BRT
 
-[简体中文](README.md) · English　/　Main repository · [Indoor maps and navigation](https://github.com/Nanyou9/indoor-map)　·　[Official website](https://brtbeacon.cn/)
+[简体中文](README.md) · English　/　Main repository · [Indoor maps and navigation](https://github.com/BRTBeacon/indoor-map)　·　[Official website](https://brtbeacon.cn/)
 
 **Visitors can hear a story as they approach an exhibit.** This Vue 3 audio guide for museums, galleries and visitor attractions uses indoor positioning to select a recording by floor and distance. After visitors enable the guide, proximity or a Bluetooth Low Energy (BLE) beacon can trigger automatic playback.
 
@@ -57,8 +57,8 @@ Run `npm run build` in the app directory to generate `dist/` and `npm run previe
 
 | Example | What you can learn |
 | --- | --- |
-| [Exhibition wayfinding](https://github.com/Nanyou9/exhibition-indoor-map) | Compare mobile booth search with the kiosk hall directory |
-| [Hospital wayfinding](https://github.com/Nanyou9/hospital-indoor-navigation) | Filter departments by floor and open a clinic on the map |
+| [Exhibition wayfinding](https://github.com/BRTBeacon/exhibition-indoor-map) | Compare mobile booth search with the kiosk hall directory |
+| [Hospital wayfinding](https://github.com/BRTBeacon/hospital-indoor-navigation) | Filter departments by floor and open a clinic on the map |
 
 ## Business enquiries
 
