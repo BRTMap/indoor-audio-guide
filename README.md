@@ -1,6 +1,4 @@
-[![智石科技 · 西安奥体中心室内外导航](docs/readme/cover.webp)](https://brtbeacon.cn/)
-
-# 文旅语音导览与自动播放讲解 · BRT
+# 文旅语音导览与自动播放讲解.智石科技
 
 简体中文 · [English](README.en.md)　/　返回主仓库 · [室内地图与导航](https://github.com/BRTBeacon/indoor-map)　·　[智石科技官网](https://brtbeacon.cn/)
 

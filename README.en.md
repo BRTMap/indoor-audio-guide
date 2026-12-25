@@ -1,6 +1,4 @@
-[![BRT indoor and outdoor wayfinding at Xi’an Olympic Sports Center](docs/readme/cover.webp)](https://brtbeacon.cn/)
-
-# Museum audio guide with automatic, location-based playback · BRT
+# Museum audio guide with automatic, location-based playback.智石科技
 
 [简体中文](README.md) · English　/　Main repository · [Indoor maps and navigation](https://github.com/BRTBeacon/indoor-map)　·　[Official website](https://brtbeacon.cn/)
 
