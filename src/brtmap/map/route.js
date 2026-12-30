@@ -99,7 +99,9 @@ export async function focusPoiOnMap(poi, { buildingID, minZoom, isCurrent } = {}
 
   if (map !== $map || isCurrent?.() === false) return false;
   const camera = { center };
-  if (minZoom != null) camera.zoom = Math.max(map.getZoom?.() || 18, minZoom);
+  // 全景下相邻标签会被隐藏，聚焦时放大到能辨认目标的位置。
+  const zoom = minZoom ?? (poi.MAP_POI_ID ? 14.5 : undefined);
+  if (zoom != null) camera.zoom = Math.max(map.getZoom?.() || 18, zoom);
   map.jumpTo(camera);
   return true;
 }

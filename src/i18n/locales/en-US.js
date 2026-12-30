@@ -21,6 +21,7 @@ export default {
     failed: 'Sharing failed. Please try again.',
   },
   followGuide: {
+    empty: "No audio guides are available for this building.",
     label: "Follow",
     title: "About Follow",
     description: "Follow uses roaming location and Bluetooth scanning to play audio automatically when you approach an attraction with an audio guide.",
@@ -39,7 +40,7 @@ export default {
 	map: {
 		poiDetailLoadError: "Could not load point information. Please try again.",
 		loading: "Loading…",
-		searchPlaceholder: "Search shops / parking spaces / public facilities",
+		searchPlaceholder: "Find bird hides, research or buffer zones",
 		collection: "My Collection",
 		history: "History",
 		clearHistory: "Clear history",

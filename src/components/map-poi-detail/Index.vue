@@ -265,7 +265,7 @@ async function loadPoiGuide(item, request) {
   const id = item.POI_ID ?? item.ID ?? item.poiId;
   if (!id) return;
   try {
-    const list = await getFollowGuidePoints(appStore.productId);
+    const list = await getFollowGuidePoints(appStore.productId, appStore.project.building.id);
     const point = list.find((item) => String(item?.poiId ?? item?.poi?.POI_ID ?? "") === String(id) &&
       resolveGuideAudioURL(item?.audioResource));
     if (point) update(point);

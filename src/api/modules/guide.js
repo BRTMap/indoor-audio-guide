@@ -6,10 +6,11 @@ function guidePointPath(productId) {
 
 const guideLists = new Map();
 
-export function getFollowGuidePoints(productId) {
-  if (!productId) return Promise.reject(new Error("Missing c-client product configuration"));
+export function getFollowGuidePoints(productId, buildingId) {
+  if (!productId || !buildingId) return Promise.reject(new Error("Missing c-client product configuration"));
 
-  const cached = guideLists.get(productId);
+  const key = `${productId}:${buildingId}`;
+  const cached = guideLists.get(key);
   if (cached && Date.now() < cached.expires) return cached.promise;
 
   const entry = { expires: Infinity };
@@ -18,12 +19,12 @@ export function getFollowGuidePoints(productId) {
       throw new Error(response?.message || "Invalid guide point list");
     }
     entry.expires = Date.now() + 30000;
-    return response.result;
+    return response.result.filter(point => point.poi?.BUILDING_ID === buildingId);
   }).catch((error) => {
-    guideLists.delete(productId);
+    guideLists.delete(key);
     throw error;
   });
-  guideLists.set(productId, entry);
+  guideLists.set(key, entry);
   return entry.promise;
 }
 

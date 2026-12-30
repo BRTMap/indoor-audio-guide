@@ -1,10 +1,22 @@
-# Museum audio guide with automatic, location-based playback.智石科技
+# Museum audio guides and location-based playback with BRTMap
 
-[简体中文](README.md) · English　/　Main repository · [Indoor maps and navigation](https://github.com/BRTBeacon/indoor-map)　·　[Official website](https://brtbeacon.cn/)
+[简体中文](README.md) · [All demos](https://github.com/BRTMap/indoor-map-examples/blob/main/README.en.md#demos) · [Integration](#setup) · [Contact](#contact)
 
 **Visitors can hear a story as they approach an exhibit.** This Vue 3 audio guide for museums, galleries and visitor attractions uses indoor positioning to select a recording by floor and distance. After visitors enable the guide, proximity or a Bluetooth Low Energy (BLE) beacon can trigger automatic playback.
 
 [智石科技 (BRT)](https://brtbeacon.cn/next/about) develops indoor mapping, positioning and navigation tools. Explore [BRT visitor navigation](https://brtbeacon.cn/next/solution/scenic).
+
+**[Open mobile demo](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-audio-guide/index.html)**
+
+Search for 观鸟屋 (bird hide) to locate a stop. Automatic audio playback requires configured recordings, floors and trigger radii. Bluetooth triggers require on-site beacons and a compatible device.
+
+## Live demo
+
+<p align="center">
+  <strong>Mobile web app</strong><br>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-audio-guide/index.html"><img src="docs/readme/qr/indoor-audio-guide.png" width="212" alt="Scan to open Indoor audio guide"></a><br>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-audio-guide/index.html">https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-audio-guide/index.html</a>
+</p>
 
 ## How does the audio guide avoid playing the wrong exhibit?
 
@@ -12,33 +24,23 @@ The [proximity logic](src/brtmap/map/follow-guide.js) filters stops by floor bef
 
 The [guide controls](src/views/map/components/FollowGuide.vue) apply a 30-second cooldown to the same stop. Beacon events require on-site beacons and a compatible device environment.
 
-## Live demo
+<a name="setup"></a>
 
-<p align="center">
-  <strong>Mobile web app</strong><br>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/indoor-audio-guide/index.html"><img src="docs/readme/qr/indoor-audio-guide.png" width="212" alt="Scan to open Indoor audio guide"></a><br>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/indoor-audio-guide/index.html">https://brtmap.com/workspace/users/jianhaoyu-ai/indoor-audio-guide/index.html</a>
-</p>
+## Use your own venue
 
-## Source guide
+Verify your building ID and map token in the [BRT Open Platform](https://open.brtmap.com) under 建筑与地图 → 建筑管理.
 
-| Source | What to look for |
-| --- | --- |
-| [src/api/modules/guide.js](src/api/modules/guide.js) | Fetch and cache stops and report playback events. |
-| [src/brtmap/map/follow-guide.js](src/brtmap/map/follow-guide.js) | Trace floor checks, proximity, beacon matching and delayed switching. |
-| [src/views/map/components/FollowGuide.vue](src/views/map/components/FollowGuide.vue) | Inspect the on-map tour controls. |
-| [src/modules/guide-audio.js](src/modules/guide-audio.js) | Inspect URL resolution, player setup and playback state. |
+Place the authorized files below in `public/local-data/` in each app. Git excludes these files. Installing dependencies and entering a building ID and token alone will not create them.
 
-## Integration requirements
+- `project.json` supplies the project, building, app configuration and product API origin (`productApiOrigin`).
+- `places.json` lists POIs, floors and categories for the same building.
+- `responses.json` supplies local API responses. The product API and map SDK still require network access.
 
-To use your own venue, sign in to the [BRT Open Platform](https://open.brtmap.com). Under **建筑与地图 → 建筑管理** (Building Management), find the venue’s `buildingID` and its matching `token`.
+Browser clients can read frontend configuration and static files. Only use data approved for client access. Keep server secrets out of these files.
 
-| Developer guide | Integration |
-| --- | --- |
-| [BRTMap · Indoor maps](https://help.brtmap.com/docs/js/brtmap/BRTMAP.html) | Load the map SDK script and stylesheet, give the map container a width and height, then initialize `brtmap.Map`. |
-| [BRTLoc · Indoor positioning](https://help.brtmap.com/docs/js/brtloc/BRTLOC.html) | For live mobile positioning, create `brtloc.Location` and listen for `location` and `compass` events to update position and heading. The guide covers H5 integration with WeChat Mini Programs, Alipay Mini Programs and native apps. |
+[Map API](https://help.brtmap.com/docs/js/brtmap/BRTMAP.html) · [Positioning](https://help.brtmap.com/docs/js/brtloc/BRTLOC.html) · [SDK playground](https://help.brtmap.com/online-example-threejs/index.html) · [BrightBeacon](https://brtbeacon.cn/)
 
-Assign a floor, trigger radius and playable recording to each stop. For Bluetooth triggers, deploy matching beacons and use a host app that supplies beacon events to the positioning SDK.
+If you need a project configuration, try the live demo or [request evaluation access](#contact).
 
 ## Run locally
 
@@ -51,24 +53,33 @@ npm run dev
 
 Run `npm run build` in the app directory to generate `dist/` and `npm run preview` to preview the build.
 
-## Related examples
+## Source guide
 
-| Example | What you can learn |
+| Source | What to look for |
 | --- | --- |
-| [Exhibition wayfinding](https://github.com/BRTBeacon/exhibition-indoor-map) | Compare mobile booth search with the kiosk hall directory |
-| [Hospital wayfinding](https://github.com/BRTBeacon/hospital-indoor-navigation) | Filter departments by floor and open a clinic on the map |
+| [src/api/modules/guide.js](src/api/modules/guide.js) | Fetch and cache stops and report playback events. |
+| [src/brtmap/map/follow-guide.js](src/brtmap/map/follow-guide.js) | Trace floor checks, proximity, beacon matching and delayed switching. |
+| [src/views/map/components/FollowGuide.vue](src/views/map/components/FollowGuide.vue) | Inspect the on-map tour controls. |
+| [src/modules/guide-audio.js](src/modules/guide-audio.js) | Inspect URL resolution, player setup and playback state. |
 
-## Business enquiries
+## Contact
 
-Contact BRT for indoor mapping, positioning hardware or help integrating your venue.
+For indoor mapping, multi-floor routing or on-site positioning, email [cloud@brtbeacon.com](mailto:cloud@brtbeacon.com) or scan the QR code below to add us on WeChat. In your friend request, include **BRTMap + project type**, for example, “BRTMap exhibition guide”.
 
-- **Service hotline**　4000-999-023 (Monday to Friday, 09:00–18:00, China Standard Time)
-- **Business email**　[jackray@brtbeacon.com](mailto:jackray@brtbeacon.com)
-- **WeCom**　Scan the code below or visit the [BRT contact page](https://brtbeacon.cn/next/business).
+<img src="https://raw.githubusercontent.com/BRTMap/.github/main/profile/codex-clipboard-8cf5e88d-306d-4590-93f9-7828b750b506.png" alt="Scan to add us on WeChat" width="240" />
 
-<a href="https://brtbeacon.cn/next/business"><img src="docs/readme/wecom.png" width="168" alt="BRT customer service on WeCom"></a>
+## Usage and licensing
 
-## Partners
+The original sample application code in this repository is licensed under the [Apache License 2.0](LICENSE). You may use, modify and distribute it, including in commercial projects, subject to the license. When redistributing the code, include a copy of the license, mark modified files and retain applicable notices as required by Section 4. See [NOTICE](NOTICE) for attribution.
+
+This license covers only the original sample code. Check the terms for other resources separately.
+
+- The BRTMap mapping, positioning and navigation SDKs, building maps, point of interest (POI) data and online services have separate terms. Use your own authorized API keys and access tokens for deployment.
+- BRTMap and other brand names, trademarks and logos belong to their respective owners. Follow the applicable trademark rules when using them.
+- Assets such as images, videos and fonts, as well as third-party dependencies, are subject to their own licenses.
+
+<details>
+<summary>BrightBeacon partners</summary>
 
 <table>
   <tr>
@@ -179,6 +190,4 @@ Contact BRT for indoor mapping, positioning hardware or help integrating your ve
 
 [Partners on the BRT website](https://brtbeacon.cn/next/about#partners)
 
-## Usage and licensing
-
-This example uses BRT services. Check the permissions for the source code, SDK, maps and images before reuse or redistribution. Brand marks belong to their respective owners.
+</details>

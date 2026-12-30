@@ -105,10 +105,10 @@ async function toggle() {
   if (points.value?.length) return;
   status.value = "followGuide.loading";
   try {
-    const list = await getFollowGuidePoints(appStore.productId);
+    const list = await getFollowGuidePoints(appStore.productId, appStore.project.building.id);
     if (request !== guideRequest) return;
     points.value = list.map(toGuidePoint).filter(Boolean);
-    status.value = "";
+    status.value = points.value.length ? "" : "followGuide.empty";
   } catch {
     if (request === guideRequest) status.value = "followGuide.loadError";
   }

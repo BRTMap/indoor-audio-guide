@@ -21,6 +21,7 @@ export default {
     failed: '分享失败，请重试',
   },
   followGuide: {
+    empty: "当前建筑暂无语音讲解点",
     label: "跟随播",
     title: "跟随播功能说明",
     description: "开启后，跟随播会使用漫游定位和蓝牙扫描。靠近有语音讲解的景点时，将自动播放该景点的讲解。",
@@ -39,7 +40,7 @@ export default {
 	map: {
 		poiDetailLoadError: "点位信息加载失败，请重试",
 		loading: "加载中…",
-		searchPlaceholder: "查找店铺 / 车位号 / 公共设施",
+		searchPlaceholder: "查找观鸟屋、实验区或缓冲区",
 		collection: "我的收藏",
 		history: "历史记录",
 		clearHistory: "清除历史记录",

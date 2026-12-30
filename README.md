@@ -1,10 +1,22 @@
-# 文旅语音导览与自动播放讲解.智石科技
+# 文旅语音导览与景区室内地图 · BRTMap
 
-简体中文 · [English](README.en.md)　/　返回主仓库 · [室内地图与导航](https://github.com/BRTBeacon/indoor-map)　·　[智石科技官网](https://brtbeacon.cn/)
+[English](README.en.md) · [全部在线体验](https://github.com/BRTMap/indoor-map-examples#demos) · [接入说明](#setup) · [联系方式](#联系方式)
 
 **走到展品旁，手机自动播放讲解。** 这个 Vue 3 文旅导览示例适用于博物馆、展览馆和景区展厅。游客开启随行讲解后，应用结合室内定位、所在楼层和讲解点距离选择音频，也支持蓝牙信标（BLE Beacon）触发。
 
-[重庆智石网络科技有限公司](https://brtbeacon.cn/next/about)提供室内地图、定位与导航服务。相关产品见[智石智慧景区方案](https://brtbeacon.cn/next/solution/scenic)。
+[智石科技](https://brtbeacon.cn/next/about)提供室内地图、定位与导航服务。相关产品见[智石智慧景区方案](https://brtbeacon.cn/next/solution/scenic)。
+
+**[打开手机端演示](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-audio-guide/index.html)**
+
+试搜「观鸟屋」，查看景点在地图上的位置。随行讲解还需要配置可播放的音频、楼层和触发范围。蓝牙触发需要现场信标及兼容的终端。
+
+## 线上体验
+
+<p align="center">
+  <strong>移动端应用</strong><br>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-audio-guide/index.html"><img src="docs/readme/qr/indoor-audio-guide.png" width="212" alt="文旅语音导览体验二维码"></a><br>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-audio-guide/index.html">https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/indoor-audio-guide/index.html</a>
+</p>
 
 ## 文旅自动播放讲解如何避免串层和重复播放？
 
@@ -12,33 +24,23 @@
 
 [随行讲解控件](src/views/map/components/FollowGuide.vue)为同一讲解点设置了 30 秒冷却时间。蓝牙触发需要现场信标和能接收信标事件的设备环境。
 
-## 线上体验
+<a name="setup"></a>
 
-<p align="center">
-  <strong>移动端应用</strong><br>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/indoor-audio-guide/index.html"><img src="docs/readme/qr/indoor-audio-guide.png" width="212" alt="文旅语音导览体验二维码"></a><br>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/indoor-audio-guide/index.html">https://brtmap.com/workspace/users/jianhaoyu-ai/indoor-audio-guide/index.html</a>
-</p>
+## 接入自己的建筑
 
-## 源码入口
+从[智石开放平台](https://open.brtmap.com)的「建筑与地图 → 建筑管理」核对建筑 ID 和地图访问令牌。
 
-| 源码入口 | 阅读重点 |
-| --- | --- |
-| [src/api/modules/guide.js](src/api/modules/guide.js) | 读取讲解点、缓存列表并上报播放事件。 |
-| [src/brtmap/map/follow-guide.js](src/brtmap/map/follow-guide.js) | 跟踪楼层匹配、距离比较、信标匹配和延迟切换。 |
-| [src/views/map/components/FollowGuide.vue](src/views/map/components/FollowGuide.vue) | 查看地图上的随行讲解控件。 |
-| [src/modules/guide-audio.js](src/modules/guide-audio.js) | 查看音频地址解析、播放器连接和播放状态更新。 |
+使用授权数据包时，在每个应用目录的 `public/local-data/` 放入下列文件。它们不随 Git 仓库分发，仅安装依赖或填写建筑 ID 和令牌无法生成这些文件。
 
-## 所需支持
+- `project.json` 提供项目、建筑、应用配置和产品接口地址 `productApiOrigin`。
+- `places.json` 提供地图地点、楼层和分类，地点必须与当前建筑匹配。
+- `responses.json` 提供本地接口响应。产品接口和地图 SDK 仍需网络连接。
 
-接入自己的场馆时，登录[智石开放平台](https://open.brtmap.com)，在「建筑与地图 → 建筑管理」获取目标建筑的 `buildingID` 和对应的有效 `token`。
+浏览器可以读取前端配置和静态文件。只使用允许公开给终端的数据，勿写入服务端密钥。
 
-| 开发文档 | 接入说明 |
-| --- | --- |
-| [BRTMap · 室内地图](https://help.brtmap.com/docs/js/brtmap/BRTMAP.html) | 加载地图 SDK 的脚本和样式，准备有明确宽高的地图容器，再用 `brtmap.Map` 初始化地图。 |
-| [BRTLoc · 室内定位](https://help.brtmap.com/docs/js/brtloc/BRTLOC.html) | 手机端使用实时定位时，创建 `brtloc.Location`，监听 `location` 获取位置、`compass` 获取朝向。微信小程序、支付宝小程序和原生 App 的 H5 接入方式见文档。 |
+[地图 API](https://help.brtmap.com/docs/js/brtmap/BRTMAP.html) · [室内定位](https://help.brtmap.com/docs/js/brtloc/BRTLOC.html) · [SDK 交互示例](https://help.brtmap.com/online-example-threejs/index.html) · [智石科技官网](https://brtbeacon.cn/)
 
-为每个讲解点设置楼层、触发范围和可播放的音频。使用蓝牙触发时，需在现场部署匹配的信标，并让宿主应用向定位 SDK 提供信标事件。
+还没有项目配置？可以先在线体验，或[申请试用配置](#联系方式)。
 
 ## 本地运行
 
@@ -51,24 +53,33 @@ npm run dev
 
 在工程目录执行 `npm run build` 生成 `dist/`，运行 `npm run preview` 预览构建结果。
 
-## 相关应用示例
+## 源码入口
 
-| 选择示例 | 适合解决的问题 |
+| 源码入口 | 阅读重点 |
 | --- | --- |
-| [会展地图与展位查找](https://github.com/BRTBeacon/exhibition-indoor-map) | 对比手机端展位搜索与导引屏展厅目录 |
-| [医院科室导航](https://github.com/BRTBeacon/hospital-indoor-navigation) | 从科室目录筛选楼层并定位到诊区 |
+| [src/api/modules/guide.js](src/api/modules/guide.js) | 读取讲解点、缓存列表并上报播放事件。 |
+| [src/brtmap/map/follow-guide.js](src/brtmap/map/follow-guide.js) | 跟踪楼层匹配、距离比较、信标匹配和延迟切换。 |
+| [src/views/map/components/FollowGuide.vue](src/views/map/components/FollowGuide.vue) | 查看地图上的随行讲解控件。 |
+| [src/modules/guide-audio.js](src/modules/guide-audio.js) | 查看音频地址解析、播放器连接和播放状态更新。 |
 
-## 商务联系方式
+## 联系方式
 
-如需室内地图制作、定位设备选型或项目接入支持，请联系智石科技。
+如需室内地图制作、跨楼层路网配置或现场定位接入，请邮件联系 [cloud@brtbeacon.com](mailto:cloud@brtbeacon.com)，或用微信扫描下方二维码添加好友。添加时请备注 **BRTMap + 项目类型**，例如「BRTMap 展馆导览」。
 
-- **客服热线**　4000-999-023（周一至周五 9:00–18:00，北京时间）
-- **商务邮箱**　[jackray@brtbeacon.com](mailto:jackray@brtbeacon.com)
-- **企业微信**　扫描下方二维码，或访问[智石科技商务咨询页面](https://brtbeacon.cn/next/business)。
+<img src="https://raw.githubusercontent.com/BRTMap/.github/main/profile/codex-clipboard-8cf5e88d-306d-4590-93f9-7828b750b506.png" alt="微信添加好友二维码" width="240" />
 
-<a href="https://brtbeacon.cn/next/business"><img src="docs/readme/wecom.png" width="168" alt="智石科技企业微信客服"></a>
+## 使用与授权
 
-## 合作品牌
+本仓库的原创示例应用源码采用 [Apache License 2.0](LICENSE)。遵守协议即可使用、修改和分发这些代码，包括用于商业项目。再分发时，请按协议第 4 条附上协议副本、标明修改过的文件，并保留适用的声明。署名信息见 [NOTICE](NOTICE)。
+
+开源授权仅涵盖上述源码。使用其他资源时，请分别确认授权范围。
+
+- BRTMap 地图、定位和导航 SDK，以及建筑地图、兴趣点（POI）数据和在线服务，适用各自的授权条款。部署时请使用自己获授权的 API 密钥和访问令牌。
+- BRTMap 和其他品牌的名称、商标及标识归各自权利人所有。使用品牌标识须遵守相应的商标规则。
+- 图片、视频、字体等素材及第三方依赖适用各自的许可条款。
+
+<details>
+<summary>智石科技合作品牌</summary>
 
 <table>
   <tr>
@@ -179,6 +190,4 @@ npm run dev
 
 [智石科技官网 · 合作品牌](https://brtbeacon.cn/next/about#partners)
 
-## 使用与授权
-
-本示例依赖 BRT 服务。复用或分发前，请确认源码、SDK、地图和图片的授权范围。各品牌标识归其权利人所有。
+</details>

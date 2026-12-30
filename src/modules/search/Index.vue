@@ -177,6 +177,7 @@ import { useRouter } from "vue-router";
 import PoiRow from "./PoiRow.vue";
 import i18n from "@/i18n";
 import { extractDestinations, searchMapPois, searchHotPois, getHotSelected } from "@/api";
+import { refreshPoiHistory } from "@/api/snapshot";
 import { useAppStore } from "@/pinia";
 import { $map, mapReady } from "@/brtmap";
 import { bottomStore } from "@/stores/bottomStore";
@@ -209,7 +210,7 @@ const pageTotal = ref(0);
 const routeParams = ref({});
 const historyRecords = ref([]);
 const pageSize = 20;
-const historyKey = `map-search-historys:${appStore.projectId}`;
+const historyKey = `map-search-historys:${appStore.projectId}:${appStore.project.building.id}`;
 const locale = computed(() => i18n.global.locale);
 const isHotSearch = computed(() => routeParams.value.categoryId != null && routeParams.value.uniqueKey != null);
 const hasKeyword = computed(() => Boolean(searchValue.value) || isHotSearch.value);
@@ -284,11 +285,14 @@ const setDestination = (poi) => {
   components.show('map-route-planning', { endPoi: poi, autoLocateStart: true });
 };
 
-const loadHistory = () => {
+const loadHistory = async () => {
+  const previous = historyRecords.value;
   try {
-    historyRecords.value = JSON.parse(window.localStorage.getItem(historyKey) || "[]");
+    const saved = JSON.parse(window.localStorage.getItem(historyKey) || "[]");
+    const records = await refreshPoiHistory(saved);
+    if (historyRecords.value === previous) historyRecords.value = records;
   } catch {
-    historyRecords.value = [];
+    if (historyRecords.value === previous) historyRecords.value = [];
   }
 };
 

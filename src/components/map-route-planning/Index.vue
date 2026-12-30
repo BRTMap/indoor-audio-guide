@@ -40,17 +40,15 @@
     />
 
     <FooterModule
-      :navigation-enabled="hasNavigationMode(appStore.locateNavigate, routeMode)"
       :end-poi="endPoi"
       :footer-visible="footerVisible"
       :planning="planning"
-      :route-mode="routeMode"
       :route-option-key="routeOptionKey"
       :route-options="routeOptions"
       :route-status="routeStatus"
       :start-poi="startPoi"
       :t="t"
-      @navi="toNavi"
+      @simulate="startSimulation"
       @route-option="setRouteOption"
       @height-change="syncFooterHeight"
     />
@@ -64,6 +62,7 @@ import PageError from "@/components/page-error/Index.vue";
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import i18n from "@/i18n";
 import { searchMapPois } from "@/api";
+import { refreshPoiHistory } from "@/api/snapshot";
 import { useAppStore } from "@/pinia";
 import components from "@/components";
 import { $map, mapReady } from "@/brtmap/map";
@@ -77,6 +76,7 @@ import {
   restoreRouteView,
   endPoint,
   fitRouteBounds,
+  focusPoiOnMap,
   getPoiLngLat,
   routePlanning,
   setEnd,
@@ -127,7 +127,7 @@ const loading = ref(false);
 const message = ref("");
 
 const pageSize = 20;
-const historyKey = `map-route-planning-historys:${appStore.projectId}`;
+const historyKey = `map-route-planning-historys:${appStore.projectId}:${appStore.project?.building?.id}`;
 let searchTimer = null;
 let requestId = 0;
 let messageTimer = null;
@@ -310,13 +310,14 @@ const syncFooterHeight = (measuredHeight = 0) => {
   emit("height-change", measuredHeight);
 };
 
-const loadHistory = () => {
+const loadHistory = async () => {
+  const previous = historyRecords.value;
   try {
-    historyRecords.value = JSON.parse(
-      window.localStorage.getItem(historyKey) || "[]",
-    );
+    const saved = JSON.parse(window.localStorage.getItem(historyKey) || "[]");
+    const records = await refreshPoiHistory(saved);
+    if (historyRecords.value === previous) historyRecords.value = records;
   } catch {
-    historyRecords.value = [];
+    if (historyRecords.value === previous) historyRecords.value = [];
   }
 };
 
@@ -445,6 +446,11 @@ const applyPoint = async (poi, type = searchType.value, shouldFit = true) => {
     endPoi.value = nextPoi;
     endValue.value = getPoiInputValue(nextPoi);
     await setEnd(nextPoi, false);
+    if (shouldFit && !startPoi.value && nextPoi.MAP_POI_ID) {
+      await focusPoiOnMap(nextPoi, {
+        isCurrent: () => visible.value && endPoi.value?.POI_ID === nextPoi.POI_ID,
+      });
+    }
   }
 
   if (startPoi.value && endPoi.value) await analyzeRoute(shouldFit);
@@ -785,19 +791,10 @@ const onBack = () => {
   close();
 };
 
-const toNavi = (type) => {
-  if (type !== 'simulate' && !hasNavigationMode(appStore.locateNavigate, routeMode.value)) return;
-  if (type !== "simulate" && !getLocatePoi()) {
-    showMessage(
-      t({
-        zh: "未检测到定位，无法导航",
-        en: "Location not detected. Navigation unavailable",
-      }),
-    );
-    return;
-  }
+const startSimulation = () => {
+  if (planning.value || routeStatus.value !== 2 || !hasRouteResult(routeData.value)) return;
   const options = {
-    type,
+    type: "simulate",
     mode: routeMode.value,
     startPoi: startPoi.value,
     endPoi: endPoi.value,
@@ -808,9 +805,6 @@ const toNavi = (type) => {
     distance: routeDistanceValue.value,
   };
   emit("to-navi", options);
-  window.dispatchEvent(
-    new CustomEvent("map-navi.prepare", { detail: { type } }),
-  );
   components.show("map-navi", options);
   hide({ preserveRoute: true });
 };
